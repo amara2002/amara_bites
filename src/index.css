@@ -1,0 +1,126 @@
+/* 1. IMPORTS (Must be at the absolute top) */
+@import "tailwindcss";
+/*@import url('https://fonts.googleapis.com');*/
+
+/* 2. TAILWIND V4 THEME CONFIGURATION */
+@theme {
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Standard shadcn/ui Colors */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Custom Delivery App Tokens */
+  --color-warning: hsl(var(--warning));
+  --color-success: hsl(var(--success));
+  
+  /* Gradients & Overlays */
+  --background-image-brand-gradient: var(--brand-gradient);
+  --background-image-hero-overlay: var(--hero-overlay);
+  
+  /* Shadows */
+  --shadow-card-shadow: var(--card-shadow);
+  --shadow-card-shadow-hover: var(--card-shadow-hover);
+}
+
+/* 3. BASE VARIABLES & SHADCN RESET */
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 20 25% 10%;
+    --card: 30 20% 99%;
+    --card-foreground: 20 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 25% 10%;
+    --primary: 16 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 30% 93%;
+    --secondary-foreground: 20 25% 15%;
+    --muted: 30 15% 93%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 145 60% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 90%;
+    --input: 30 15% 88%;
+    --ring: 16 85% 55%;
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --warning: 38 92% 50%;
+    --success: 145 60% 42%;
+    --brand-gradient: linear-gradient(135deg, hsl(16 85% 55%), hsl(30 90% 55%));
+    --hero-overlay: linear-gradient(180deg, hsla(20, 25%, 10%, 0.6) 0%, hsla(20, 25%, 10%, 0.85) 100%);
+    --card-shadow: 0 2px 12px hsla(20, 25%, 10%, 0.06);
+    --card-shadow-hover: 0 8px 30px hsla(20, 25%, 10%, 0.12);
+  }
+
+  .dark {
+    --background: 20 20% 7%;
+    --foreground: 30 20% 95%;
+    --card: 20 18% 10%;
+    --card-foreground: 30 20% 95%;
+    --popover: 20 18% 10%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 16 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20 15% 15%;
+    --secondary-foreground: 30 20% 90%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 145 60% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 20 15% 18%;
+    --input: 20 15% 18%;
+    --ring: 16 85% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* 4. CUSTOM UTILITIES */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-brand-gradient;
+  }
+
+  .hero-overlay {
+    @apply bg-hero-overlay;
+  }
+
+  .logo-spin {
+    animation: logo-spin infinite 20s linear;
+  }
+
+  @keyframes logo-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
